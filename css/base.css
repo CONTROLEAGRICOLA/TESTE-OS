@@ -1,0 +1,571 @@
+/* =============================================================
+   base.css: cores, letras e as peças que todas as telas usam
+   (o visual do protótipo "App OS Clealco · repaginada")
+   ============================================================= */
+
+/* A letra Inter vem junto com o app (29/12): não depende mais do Google a cada abertura,
+   abre mais rápido com sinal fraco e fica igual sem internet. Só as letras do português (fonts/OFL.txt). */
+@font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/inter-400.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../fonts/inter-500.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/inter-600.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/inter-700.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('../fonts/inter-800.woff2') format('woff2');
+}
+
+:root {
+    --verde: #1E6B45;
+    --verde-escuro: #14503A;
+    --verde-claro: #E6F0EA;
+    --fundo: #F4F5F2;
+    --branco: #FFFFFF;
+    --borda: #E3E5DF;
+    --borda-forte: #D5D8D1;
+    --linha: #EEF0EB;
+    --texto: #17201A;
+    --texto-2: #3E4740;
+    --apagado: #5B645D;
+    --apagado-2: #666E68;   /* 23/12: era #7A827C, fraco no sol (agora passa do mínimo de contraste no branco e no fundo) */
+    --ambar: #8A5300;
+    --ambar-claro: #FFF4E0;
+    --vermelho: #B42318;
+    --vermelho-claro: #FDECEA;
+    --azul: #1F4E8C;
+    --azul-claro: #E7EEF9;
+    --menu-altura: 72px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+}
+
+/* O app cuida do puxar para atualizar: o navegador não recarrega a página nem estica a tela no topo */
+html,
+body {
+    overscroll-behavior-y: none;
+}
+
+/* Dois toques seguidos não dão zoom (como num app). O zoom de pinça continua, para quem precisa. */
+html {
+    touch-action: manipulation;
+}
+
+/* Cara de aplicativo (29/12): no celular, segurar o dedo não seleciona o texto nem abre o menu do link
+   ou da imagem. Nos campos continua normal (dá para colar). No computador, nada muda. */
+@media (hover: none) {
+    body {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+    }
+
+    input,
+    textarea {
+        -webkit-user-select: text;
+        user-select: text;
+        -webkit-touch-callout: default;
+    }
+}
+
+img {
+    -webkit-user-drag: none;
+}
+
+/* Só para o leitor de tela (não aparece) */
+.so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body.sem-rolagem {
+    overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: var(--verde);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Foco do teclado: o verde do app (29/12: o verde claro de antes tinha pouco contraste com o fundo) */
+:focus-visible {
+    outline: 3px solid var(--verde);
+    outline-offset: 2px;
+}
+
+/* Resposta ao toque (29/12, cara de aplicativo): o que se toca escurece de leve na hora em que o dedo encosta.
+   É uma sombra por dentro, por cima da cor de fundo de cada botão, cartão ou linha (serve para todos). */
+@media (hover: none) {
+    :where(a[href]:not(.aba), button:not(:disabled), [role="button"]):active {
+        box-shadow: inset 0 0 0 100vmax rgba(23, 32, 26, 0.07) !important;
+    }
+}
+
+/* ---------- O app: uma coluna do tamanho de um celular (no computador fica no meio) ---------- */
+.app {
+    max-width: 480px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--fundo);
+}
+
+.tela {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    outline: none;
+}
+
+.app.com-menu .tela {
+    padding-bottom: calc(var(--menu-altura) + env(safe-area-inset-bottom));
+}
+
+.pagina {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Ícones ---------- */
+.i {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.i.p {
+    width: 16px;
+    height: 16px;
+}
+
+.i.g {
+    width: 28px;
+    height: 28px;
+}
+
+.girando {
+    animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .girando {
+        animation: none;
+    }
+}
+
+/* ---------- Menu de baixo ---------- */
+.menu {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: 100%;
+    max-width: 480px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    background: var(--branco);
+    border-top: 1px solid var(--borda);
+}
+
+.aba {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 54px;
+    color: var(--apagado);
+    font-size: 12px;   /* 23/12: era 11px, pequeno para ler no sol */
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.aba[aria-current="page"] {
+    color: var(--verde);
+    font-weight: 700;
+}
+
+/* Uma faixa suave em cima do menu: o que rola por baixo some no fundo,
+   e o bolso da aba escolhida continua ligado ao corpo do app mesmo com um cartão passando */
+.menu::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 1px);
+    height: 20px;
+    background: linear-gradient(rgba(244, 245, 242, 0), var(--fundo));
+    pointer-events: none;
+}
+
+/* A aba escolhida faz parte do corpo do app (Kaique, 23/12): um "bolso" com a cor do fundo,
+   ligado ao corpo por cantos curvos. A linha do menu contorna o bolso.
+   --aba: o número da aba (0 = Início); --arrasto: quanto o dedo já levou para a aba do lado (-1 a 1). */
+.marcador-aba {
+    position: absolute;
+    top: -1px;                          /* em cima da linha do menu: ali a linha some */
+    left: 8px;                          /* o mesmo respiro do menu */
+    width: calc((100% - 16px) / 4);     /* uma aba */
+    height: 64px;
+    transform: translateX(calc((var(--aba, 0) + var(--arrasto, 0)) * 100%));
+    pointer-events: none;
+}
+
+.marcador-aba .bolso {
+    position: absolute;
+    inset: 0 4px;
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    border-top: 0;
+    border-radius: 0 0 16px 16px;
+}
+
+/* Os cantos curvos onde o bolso encontra a linha de cima do menu (raio de 12px) */
+.marcador-aba .bolso::before,
+.marcador-aba .bolso::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 13px;
+    height: 13px;
+}
+
+.marcador-aba .bolso::before {
+    left: -13px;
+    background: radial-gradient(circle at 0.5px calc(100% - 0.5px),
+        var(--branco) 11.25px, var(--borda) 11.75px, var(--borda) 12.25px, var(--fundo) 12.75px);
+}
+
+.marcador-aba .bolso::after {
+    right: -13px;
+    background: radial-gradient(circle at calc(100% - 0.5px) calc(100% - 0.5px),
+        var(--branco) 11.25px, var(--borda) 11.75px, var(--borda) 12.25px, var(--fundo) 12.75px);
+}
+
+/* ---------- Textos ---------- */
+.rotulo {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--apagado);
+}
+
+/* ---------- Cartão ---------- */
+.cartao {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+}
+
+/* ---------- Botões ---------- */
+.botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.botao.verde {
+    background: var(--verde);
+    color: var(--branco);
+}
+
+.botao.claro {
+    background: var(--branco);
+    border: 1.5px solid var(--borda-forte);
+    color: var(--texto);
+}
+
+.botao.perigo {
+    background: var(--branco);
+    border: 1.5px solid #E7A39B;
+    color: var(--vermelho);
+}
+
+.botao:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.botao-icone {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--apagado);
+}
+
+/* ---------- Selo de status ---------- */
+.selo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.selo.verde {
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+}
+
+.selo.azul {
+    background: var(--azul-claro);
+    color: var(--azul);
+}
+
+.selo.ambar {
+    background: var(--ambar-claro);
+    color: var(--ambar);
+}
+
+.selo.cinza {
+    background: var(--linha);
+    color: #4A524C;
+}
+
+.selo.vermelho {
+    background: var(--vermelho-claro);
+    color: var(--vermelho);
+}
+
+/* ---------- Campos ---------- */
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo .caixa {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 58px;
+    padding: 0 16px;
+    background: var(--branco);
+    border: 1.5px solid var(--borda-forte);
+    border-radius: 14px;
+    color: var(--apagado);
+}
+
+.campo .caixa:focus-within {
+    border-color: var(--verde);
+}
+
+.campo input {
+    flex: 1;
+    align-self: stretch;   /* 29/12: o campo ocupa a altura toda da caixa (antes só a faixa do meio abria o teclado) */
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--texto);
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.campo input::placeholder {
+    color: var(--apagado-2);
+}
+
+.campo .olho {
+    margin-right: -10px;
+}
+
+/* O Edge põe um olho dele no campo de senha; o app já tem o seu (que funciona em todo celular) */
+input::-ms-reveal {
+    display: none;
+}
+
+.erro {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--vermelho-claro);
+    color: var(--vermelho);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ---------- Janela que sobe de baixo ---------- */
+/* (fundo-saindo e janela-saindo: a mesma janela, descendo, depois de fechar) */
+.fundo-escuro,
+.fundo-saindo {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(23, 32, 26, 0.5);
+}
+
+.fundo-saindo {
+    pointer-events: none;
+}
+
+.janela,
+.janela-saindo {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 10px 16px calc(24px + env(safe-area-inset-bottom));
+    background: var(--branco);
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -10px 30px rgba(23, 32, 26, 0.18);
+}
+
+.janela .alca,
+.janela-saindo .alca {
+    align-self: center;
+    width: 40px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--borda-forte);
+}
+
+.janela-topo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.janela-topo h2 {
+    flex: 1;
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.janela-topo .botao-icone {
+    margin-right: -6px;
+}
+
+/* ---------- Recado rápido ---------- */
+.recado {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--menu-altura) + 16px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 30;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--texto);
+    color: var(--branco);
+    font-size: 14px;
+    box-shadow: 0 8px 24px rgba(23, 32, 26, 0.25);
+}

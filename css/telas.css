@@ -1,0 +1,4103 @@
+/* =============================================================
+   telas.css: o visual de cada tela
+   ============================================================= */
+
+/* ---------- Login e troca de senha ---------- */
+.login {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 56px 24px 32px;
+}
+
+.login .marca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+    text-align: center;
+}
+
+.login .marca img {
+    width: 80px;
+    height: 80px;
+    border-radius: 22px;
+}
+
+.login h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.login .sub {
+    margin: 6px 0 0;
+    font-size: 15px;
+    color: var(--apagado);
+}
+
+.login .formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 48px;
+}
+
+.login .manter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    font-size: 15px;
+    color: var(--texto-2);
+}
+
+.login .manter input {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--verde);
+}
+
+.login .aviso-senha {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+    font-size: 14px;
+}
+
+/* ---------- Topo simples (telas com título) ---------- */
+.topo-simples {
+    padding: 22px 20px 12px;
+}
+
+.topo-simples h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.corpo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 2px 16px 16px;
+}
+
+/* ---------- Início ---------- */
+.topo-inicio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 22px 16px 12px 20px;
+}
+
+.topo-inicio .quem {
+    flex: 1;
+    min-width: 0;
+}
+
+.topo-inicio .linha-ola {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+}
+
+.topo-inicio .ola {
+    margin: 0;
+    font-size: 14px;
+    color: var(--apagado);
+}
+
+/* No topo da Início o selo é menor, na linha do "Bom dia" */
+.topo-inicio .conexao {
+    height: 22px;
+    padding: 0 8px;
+    font-size: 12px;
+}
+
+.topo-inicio h1 {
+    margin: 2px 0 0;
+    overflow: hidden;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.conexao {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--verde-claro);
+    color: var(--verde);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.conexao::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.conexao.fora {
+    background: var(--ambar-claro);
+    color: var(--ambar);
+}
+
+.botao-topo {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    background: var(--branco);
+    color: var(--texto);
+}
+
+.botao-topo .contador {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--branco);
+    border-radius: 999px;
+    background: var(--vermelho);
+    color: var(--branco);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.corpo-inicio {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 2px 16px 16px;
+}
+
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.resumo a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    background: var(--branco);
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.resumo b {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.resumo b.verde {
+    color: var(--verde);
+}
+
+.resumo b.ambar {
+    color: var(--ambar);
+}
+
+.resumo span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--apagado);
+}
+
+.atalhos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.atalho {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    min-height: 112px;
+    padding: 16px;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    background: var(--branco);
+    color: var(--texto);
+    text-align: left;
+}
+
+.atalho.verde {
+    border-color: var(--verde);
+    background: var(--verde);
+    color: var(--branco);
+}
+
+.atalho .simbolo {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--ambar-claro);
+    color: var(--ambar);
+}
+
+.atalho.verde .simbolo {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--branco);
+}
+
+.atalho strong {
+    display: block;
+    font-size: 18px;
+}
+
+.atalho small {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--apagado);
+}
+
+.atalho.verde small {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.programacao {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px 12px;
+}
+
+.programacao .cabeca {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.programacao .quando {
+    font-size: 12px;
+    color: var(--apagado);
+}
+
+.ordem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 9px 0;
+    border: 0;
+    border-top: 1px solid var(--linha);
+    background: transparent;
+    color: var(--texto);
+    text-align: left;
+}
+
+.ordem.primeira {
+    border-top: 0;
+}
+
+.ordem .seq {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--fundo);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.ordem .textos {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ordem strong {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 15px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Linha de baixo: o status e a operação (29/12: o nome da fazenda ficou com a linha de cima inteira) */
+.ordem .linha2 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.ordem .linha2 .selo {
+    flex-shrink: 0;
+}
+
+.ordem .op {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 13px;
+    color: var(--apagado);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* A seta do detalhe (a mesma da lista do Abrir OS) */
+.ordem .seta-ordem {
+    flex-shrink: 0;
+    display: flex;
+    color: var(--apagado-2);
+}
+
+.ver-todas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-top: 6px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--fundo);
+    color: var(--verde);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.vazio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 18px 4px;
+    font-size: 14px;
+    color: var(--apagado);
+    text-align: center;
+}
+
+.nota {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ambar);
+}
+
+/* ---------- Conta ---------- */
+.conta-quem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.conta-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--verde-claro);
+    color: var(--verde);
+}
+
+.conta-quem strong {
+    display: block;
+    font-size: 17px;
+}
+
+.conta-quem span {
+    font-size: 14px;
+    color: var(--apagado);
+}
+
+.conta-aviso {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--ambar-claro);
+    color: var(--ambar);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.conta-versao {
+    margin: -4px 0 0;
+    font-size: 12px;
+    color: var(--apagado-2);
+    text-align: center;
+}
+
+/* ---------- Em construção ---------- */
+.em-breve {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 28px 20px;
+    text-align: center;
+}
+
+.em-breve-icone {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: var(--ambar-claro);
+    color: var(--ambar);
+}
+
+.em-breve strong {
+    font-size: 17px;
+}
+
+.em-breve p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--apagado);
+}
+
+/* =============================================================
+   Parte 2a: Abrir OS (janela, programação, pré ordem e o passo Onde)
+   ============================================================= */
+
+/* ---------- Telas cheias: topo e rodapé presos na tela ---------- */
+.tela-cheia .recado {
+    bottom: calc(104px + env(safe-area-inset-bottom));
+}
+
+.passo-topo,
+.topo-tela {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+}
+
+.passo-topo {
+    padding: 10px 16px 10px;
+}
+
+.passo-linha,
+.topo-tela {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topo-tela {
+    padding: 10px 16px;
+}
+
+.passo-linha h1,
+.topo-tela h1 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.botao-icone.voltar {
+    margin-left: -10px;
+    color: var(--texto);
+}
+
+.passo-conta {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--apagado);
+}
+
+.passos,
+.passos-nomes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.passos {
+    margin-top: 6px;
+}
+
+.passos span {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--borda);
+}
+
+.passos span.feito {
+    background: var(--verde);
+}
+
+.passos-nomes {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--apagado);
+}
+
+.passos-nomes .agora {
+    color: var(--verde);
+}
+
+.corpo-passo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px 16px 20px;
+}
+
+.passo-rodape {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+    background: var(--branco);
+    border-top: 1px solid var(--borda);
+}
+
+.passo-rodape .botao {
+    flex: 1.4;
+}
+
+.passo-rodape.so-botao .botao {
+    flex: 1;
+}
+
+.rodape-total {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.rodape-total small {
+    font-size: 12px;
+    color: var(--apagado);
+}
+
+.rodape-total strong {
+    font-size: 22px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* ---------- Peças das janelas e dos formulários ---------- */
+.janela-texto {
+    margin: 0;
+    font-size: 15px;
+    color: var(--texto-2);
+}
+
+.escolha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 72px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--borda-forte);
+    border-radius: 16px;
+    background: var(--branco);
+    color: var(--texto);
+    text-align: left;
+}
+
+.escolha.verde {
+    padding: 13px 15px;
+    border: 2px solid var(--verde);
+    background: var(--verde-claro);
+}
+
+.escolha-textos {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.escolha strong {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.escolha small {
+    font-size: 13px;
+    color: var(--apagado);
+}
+
+.escolha .i {
+    color: var(--apagado);
+}
+
+.escolha.verde .i {
+    color: var(--verde);
+}
+
+.campo-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.rotulo-campo {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.rotulo-campo .exigido {
+    color: var(--vermelho);
+    font-weight: 600;
+}
+
+.rotulo-campo .opcional {
+    color: var(--apagado);
+    font-weight: 500;
+}
+
+.caixa-entrada {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--borda-forte);
+    border-radius: 14px;
+    background: var(--branco);
+    color: var(--texto);
+    font-size: 16px;
+}
+
+textarea.caixa-entrada {
+    min-height: 96px;
+    line-height: 1.4;
+    resize: vertical;
+}
+
+.caixa-entrada::placeholder {
+    color: var(--apagado-2);
+}
+
+.caixa-entrada:focus {
+    outline: none;
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(30, 107, 69, 0.15);
+}
+
+.caixa-com-unidade {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.caixa-com-unidade .caixa-entrada {
+    flex: 1;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.caixa-com-unidade span {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--apagado);
+}
+
+.caixa-com-icone {
+    position: relative;
+}
+
+.caixa-com-icone > .i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--apagado);
+    pointer-events: none;
+}
+
+.caixa-com-icone .caixa-entrada {
+    padding-left: 46px;
+}
+
+.botao-texto {
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--verde);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.botao-texto.perigo {
+    color: var(--vermelho);
+}
+
+.botao-pequeno {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--fundo);
+    color: var(--verde);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dois-botoes,
+.dois-campos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+}
+
+/* ---------- Programação da semana (passo 1 e "Ver todas") ---------- */
+.titulo-passo {
+    padding: 2px 4px 0;
+}
+
+.titulo-passo h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.titulo-passo p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--apagado);
+}
+
+.filtros {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+}
+
+.filtro {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;   /* 29/12: altura de dedo (era 40) */
+    padding: 0 8px 0 12px;
+    border: 1.5px solid var(--borda-forte);
+    border-radius: 999px;
+    background: var(--branco);
+    color: var(--texto-2);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.filtro small {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--linha);
+    color: var(--apagado);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.filtro[aria-pressed="true"] {
+    border-color: var(--verde);
+    background: var(--verde);
+    color: var(--branco);
+}
+
+.filtro[aria-pressed="true"] small {
+    background: var(--verde-escuro);   /* 29/12: o branco no verde claro tinha pouco contraste (4,0:1) */
+    color: var(--branco);
+}
+
+.lista-ordens {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cartao-ordem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    background: var(--branco);
+    color: var(--texto);
+    text-align: left;
+}
+
+.cartao-ordem.destaque {
+    padding: 13px;
+    border: 2px solid var(--verde);
+}
+
+.cartao-ordem > .i {
+    color: var(--apagado-2);
+}
+
+.cartao-ordem .seq {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: var(--verde-claro);
+    color: var(--verde);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.cartao-ordem .textos {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+/* O título tem o nome e a F.A (29/12): nome comprido quebra a linha em vez de cortar a F.A,
+   e o selo fica em cima, à direita */
+.ordem-titulo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ordem-titulo strong {
+    min-width: 0;
+    font-size: 16px;
+    line-height: 22px;
+}
+
+/* A última palavra do nome com o "- 100261": quebra a linha junto */
+.ordem-titulo .sem-quebra {
+    white-space: nowrap;
+}
+
+.cartao-ordem .linha {
+    font-size: 13px;
+    color: var(--apagado);
+    overflow-wrap: anywhere;
+}
+
+.cartao-ordem .linha b {
+    color: var(--texto);
+}
+
+.cartao-ordem.apagado {
+    border-style: dashed;
+    border-color: var(--borda-forte);
+    background: #F9FAF7;
+}
+
+.cartao-ordem.apagado .seq {
+    background: var(--linha);
+    color: var(--apagado);
+}
+
+.cartao-ordem.apagado strong {
+    color: var(--texto-2);
+}
+
+.avisos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 26px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.etiqueta.ambar {
+    background: var(--ambar-claro);
+    color: var(--ambar);
+}
+
+.etiqueta.verde {
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+}
+
+.etiqueta.azul {
+    background: var(--azul-claro);
+    color: var(--azul);
+}
+
+.sem-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borda);
+}
+
+.sem-lista p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--apagado);
+    text-align: center;
+}
+
+/* ---------- Detalhe da pré ordem ---------- */
+.detalhe-topo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+}
+
+.detalhe-de-onde {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--verde);
+}
+
+.detalhe-fazenda {
+    margin-top: -4px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+}
+
+.dado {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.dado span {
+    flex-shrink: 0;
+    color: var(--apagado);
+}
+
+.dado b {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.bloco-detalhe {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bloco-detalhe > .rotulo {
+    padding: 0 4px;
+}
+
+.tabela-talhoes {
+    padding: 6px 16px;
+}
+
+.talhao-linha {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    padding: 8px 0;
+    border-top: 1px solid var(--linha);
+    font-size: 14px;
+}
+
+.talhao-linha.cabeca {
+    padding: 4px 0 6px;
+    border-top: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--apagado);
+}
+
+.talhao-linha .num {
+    text-align: right;
+}
+
+.talhao-linha .num small {
+    display: block;
+    font-size: 12px;
+    color: var(--apagado);
+}
+
+.talhao-num {
+    font-size: 16px;
+}
+
+.talhao-nota {
+    grid-column: 2 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.talhao-nota.verde {
+    color: var(--verde);
+}
+
+.talhao-nota.ambar {
+    color: var(--ambar);
+}
+
+.talhao-obs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: -4px 0 0;
+    padding: 0 0 8px 64px;
+    font-size: 12px;
+    color: var(--azul);
+}
+
+.lista-detalhe {
+    display: flex;
+    flex-direction: column;
+    padding: 2px 16px;
+}
+
+.item-detalhe {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 0;
+    border-top: 1px solid var(--linha);
+}
+
+.item-detalhe:first-child {
+    border-top: 0;
+}
+
+.item-nome {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.item-nome small {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--apagado);
+}
+
+.item-numeros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: 14px;
+    color: var(--apagado);
+}
+
+.item-numeros b {
+    color: var(--texto);
+}
+
+.item-faixa {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--apagado);
+}
+
+.item-faixa.aviso {
+    color: var(--ambar);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 4px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    background: var(--branco);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.chip small {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--apagado);
+}
+
+.chip.aviso {
+    border-color: #F2D7A6;
+    background: var(--ambar-claro);
+    color: var(--ambar);
+}
+
+.chip.aviso small {
+    color: var(--ambar);
+}
+
+.vazio-detalhe {
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px dashed var(--borda-forte);
+    border-radius: 14px;
+    background: var(--branco);
+    font-size: 14px;
+    color: var(--apagado);
+}
+
+/* ---------- Passo Onde ---------- */
+.origem {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+}
+
+.origem.fora {
+    background: var(--ambar-claro);
+    color: var(--ambar);
+}
+
+.origem-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.origem-titulo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.origem-texto {
+    font-size: 14px;
+    color: var(--texto);
+    overflow-wrap: anywhere;
+}
+
+.mini {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 44px;   /* 29/12: altura de dedo (era 36); a margem negativa mantém a caixa do mesmo tamanho */
+    margin: -4px 0;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--verde);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.origem.fora .mini {
+    color: var(--ambar);
+}
+
+.aviso-caixa {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--ambar-claro);
+    color: var(--ambar);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.aviso-caixa .i {
+    margin-top: 2px;
+}
+
+.linha-cartao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 12px 12px 12px;
+}
+
+.linha-icone {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--fundo);
+    color: var(--verde);
+}
+
+.linha-textos {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.linha-textos small {
+    font-size: 12px;
+    color: var(--apagado);
+}
+
+.linha-textos strong {
+    margin-top: 2px;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.cadeado {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--apagado-2);
+}
+
+.busca-fazenda {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.resultados {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    background: var(--branco);
+}
+
+.resultados:empty {
+    display: none;
+}
+
+.resultado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 52px;
+    padding: 10px 14px;
+    border: 0;
+    border-top: 1px solid var(--linha);
+    background: transparent;
+    color: var(--texto);
+    text-align: left;
+}
+
+.resultado:first-child {
+    border-top: 0;
+}
+
+.resultado strong {
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.resultado small {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--apagado);
+}
+
+.bloco-talhoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bloco-cabeca {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 4px;
+}
+
+.dica {
+    font-size: 12px;
+    color: var(--apagado);
+}
+
+.digitar {
+    display: flex;
+    gap: 8px;
+}
+
+.digitar .caixa-entrada {
+    flex: 1;
+}
+
+.grade-talhoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.talhao {
+    position: relative;
+}
+
+.talhao-marcar {
+    width: 100%;
+    height: 100%;
+    min-height: 88px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--borda);
+    border-radius: 14px;
+    background: var(--branco);
+    color: var(--texto);
+    text-align: left;
+}
+
+.talhao.sel .talhao-marcar {
+    padding: 11px 13px;
+    border: 2px solid var(--verde);
+    background: var(--verde-claro);
+}
+
+.talhao .num {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.talhao .area {
+    font-size: 13px;
+    color: var(--apagado);
+}
+
+.talhao .area b {
+    color: var(--texto);
+    font-size: 15px;
+}
+
+.talhao.apagado .talhao-marcar {
+    border-style: dashed;
+    border-color: var(--borda-forte);
+    background: #F9FAF7;
+    color: var(--apagado-2);
+}
+
+.talhao.apagado .num,
+.talhao.apagado .area {
+    color: var(--apagado-2);
+}
+
+.estado-pre-caixa {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.estado-pre {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.estado-pre.igual {
+    color: var(--verde);
+}
+
+.estado-pre.depois {
+    color: var(--apagado);
+}
+
+.estado-pre.mudou {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--ambar-claro);
+    color: var(--ambar);
+}
+
+.estado-pre.mudou p {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-weight: 700;
+}
+
+.estado-pre.mudou ul {
+    margin: 0;
+    padding-left: 28px;
+    font-weight: 500;
+    color: var(--texto-2);
+}
+
+/* =============================================================
+   Parte 2b: Operação, Revisar e enviar, comprovante e escolher da lista
+   ============================================================= */
+
+/* ---------- Escolher da lista (centro de custo, operação, equipamento, insumo) ---------- */
+.busca-fixa {
+    position: sticky;
+    top: -10px;
+    z-index: 1;
+    margin: 0 -4px;
+    padding: 0 4px 4px;
+    background: var(--branco);
+}
+
+.opcoes {
+    display: flex;
+    flex-direction: column;
+}
+
+.opcoes .vazio {
+    padding: 12px 4px;
+}
+
+.opcao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 56px;
+    padding: 10px 4px;
+    border: 0;
+    border-top: 1px solid var(--linha);
+    background: transparent;
+    color: var(--texto);
+    text-align: left;
+}
+
+.opcao:first-child {
+    border-top: 0;
+}
+
+.opcao-textos {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.opcao-textos strong {
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.opcao-textos small {
+    font-size: 13px;
+    color: var(--apagado);
+}
+
+.opcao.marcada {
+    color: var(--verde);
+}
+
+.opcao.marcada strong {
+    color: var(--verde-escuro);
+}
+
+.opcao.bloqueada strong {
+    color: var(--apagado);
+}
+
+.opcoes-aviso {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--ambar-claro);
+    color: var(--ambar);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ---------- Passo Operação ---------- */
+.grupo-seletores {
+    padding: 0;
+    overflow: hidden;
+}
+
+.grupo-seletores .divisor {
+    display: block;
+    height: 1px;
+    margin: 0 16px;
+    background: var(--linha);
+}
+
+.seletor {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 16px;
+    border: 0;
+    background: transparent;
+    color: var(--texto);
+    text-align: left;
+}
+
+.seletor > .i {
+    color: var(--apagado);
+}
+
+.seletor-textos {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.seletor-textos small {
+    font-size: 12px;
+    color: var(--apagado);
+}
+
+.seletor-textos b {
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.seletor.vazio b {
+    color: var(--verde);
+    font-weight: 600;
+}
+
+.seletor.com-erro {
+    box-shadow: inset 0 0 0 2px var(--vermelho);
+    border-radius: 16px;
+}
+
+.com-erro,
+.caixa-entrada.com-erro,
+.caixa-dose.com-erro {
+    border-color: var(--vermelho) !important;
+}
+
+.bloco-operacao {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bloco-operacao > .rotulo,
+.bloco-operacao > .bloco-cabeca {
+    padding: 0 4px;
+}
+
+.chip.com-tirar {
+    padding-right: 4px;
+}
+
+/* O X de tirar: o círculo continua com 32 px, mas o toque pega 44 px em volta (29/12).
+   A margem negativa mantém o tamanho do chip. */
+.chip-tirar {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin: -6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--apagado);
+}
+
+.chip-tirar::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: var(--fundo);
+}
+
+.chip-tirar .i {
+    position: relative;
+}
+
+.botao-mais {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1.5px dashed var(--borda-forte);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--verde);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.botao-mais.com-erro {
+    border-style: solid;
+}
+
+.lista-insumos {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 16px 14px;
+}
+
+.lista-insumos .botao-mais {
+    align-self: flex-start;
+    margin-top: 8px;
+}
+
+.insumo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--linha);
+}
+
+.insumo-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.insumo-topo .item-nome {
+    padding-top: 10px;
+}
+
+.tirar-insumo {
+    margin: 0 -10px 0 0;
+    color: var(--apagado);
+}
+
+.insumo-linha {
+    display: flex;
+    flex-wrap: wrap;   /* 29/12: com letra grande, o total desce para a linha de baixo (antes saía da tela) */
+    align-items: center;
+    gap: 6px 8px;
+    font-size: 14px;
+    color: var(--apagado);
+}
+
+.dose-rotulo {
+    font-weight: 600;
+}
+
+.caixa-dose {
+    width: 84px;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1.5px solid var(--borda-forte);
+    border-radius: 10px;
+    background: var(--branco);
+    color: var(--texto);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.caixa-dose:focus {
+    outline: none;
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(30, 107, 69, 0.15);
+}
+
+.dose-un {
+    flex-shrink: 0;
+}
+
+.insumo-total {
+    flex: 1 0 auto;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.insumo-total b {
+    color: var(--texto);
+    font-size: 16px;
+}
+
+/* ---------- Revisar e enviar ---------- */
+.titulo-revisar {
+    margin: 0 4px 2px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.bloco-revisar {
+    padding: 10px 16px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    background: var(--branco);
+}
+
+.bloco-revisar-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2px;
+}
+
+.bloco-revisar-topo .rotulo {
+    margin: 0;
+}
+
+.editar {
+    min-height: 40px;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--verde);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.par {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    font-size: 14px;
+}
+
+.par > span {
+    flex-shrink: 0;
+    color: var(--apagado);
+}
+
+.par > b {
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.par > b.falta {
+    color: var(--vermelho);
+}
+
+.par > b.em-branco {
+    color: var(--apagado);
+    font-weight: 500;
+}
+
+.bloco-revisar.fora {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border-color: #F1D5A3;
+    background: var(--ambar-claro);
+    color: var(--ambar);
+}
+
+.bloco-revisar.fora > .i {
+    margin-top: 2px;
+}
+
+.bloco-revisar.fora p {
+    flex: 1;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--texto-2);
+    overflow-wrap: anywhere;
+}
+
+.bloco-revisar.fora p b {
+    color: var(--ambar);
+}
+
+.bloco-revisar.fora .editar {
+    margin-top: -10px;
+    color: var(--ambar);
+}
+
+.insumo-revisar {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 0;
+    border-top: 1px solid var(--linha);
+}
+
+.insumo-revisar:first-of-type {
+    border-top: 0;
+}
+
+.insumo-revisar-linha {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.insumo-revisar-linha > b {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.insumo-revisar-linha > span {
+    flex-shrink: 0;
+    white-space: nowrap;
+    color: var(--apagado);
+}
+
+.insumo-revisar-linha > span b {
+    color: var(--texto);
+}
+
+.linha-campo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 16px;
+    border: 1.5px solid var(--borda);
+    border-radius: 16px;
+    background: var(--branco);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--apagado);
+}
+
+.linha-campo:focus-within {
+    border-color: var(--verde);
+}
+
+.linha-entrada {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--texto);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.linha-entrada::placeholder {
+    color: var(--apagado-2);
+}
+
+.passo-rodape.coluna {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.passo-rodape.coluna .botao {
+    flex: none;
+}
+
+.botao-enviar {
+    gap: 10px;
+    min-height: 58px;
+}
+
+.rodape-nota {
+    margin: 0;
+    font-size: 12px;
+    color: var(--apagado);
+    text-align: center;
+}
+
+/* ---------- Comprovante ---------- */
+.comprovante-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.comprovante-aviso.ambar {
+    background: var(--ambar-claro);
+    color: var(--ambar);
+}
+
+.comprovante-aviso .i {
+    margin-top: 2px;
+}
+
+.comprovante {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--fundo);
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;   /* mantém o recuo da linha da dose, como no WhatsApp */
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Início: OS guardadas no celular ---------- */
+.nota-fila {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--ambar-claro);
+    color: var(--ambar);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nota-fila[hidden] {
+    display: none;
+}
+
+.lista-recusadas {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14px;
+    color: var(--texto-2);
+}
+
+.lista-recusadas li + li {
+    margin-top: 6px;
+}
+
+/* Início: "Tentar de novo" quando a programação não veio */
+.programacao .vazio + .botao-texto {
+    align-self: center;
+    margin-top: -10px;
+}
+
+/* ---------- Talhões no passo Onde: só os marcados na tela; a fazenda inteira numa janela ---------- */
+.lista-marcados {
+    padding: 0;
+    overflow: hidden;
+}
+
+.marcado {
+    display: flex;
+    align-items: stretch;
+    border-top: 1px solid var(--linha);
+}
+
+.marcado:first-child {
+    border-top: 0;
+}
+
+.marcado-abrir {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+    padding: 8px 4px 8px 14px;
+    border: 0;
+    background: transparent;
+    color: var(--texto);
+    text-align: left;
+}
+
+.marcado-abrir > .i {
+    color: var(--apagado-2);
+}
+
+.marcado-num {
+    min-width: 48px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    border-radius: 11px;
+    background: var(--verde);
+    color: var(--branco);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* Parcial (ou o carreador no rateio): contorno, para ver de longe que não é o talhão inteiro */
+.marcado-num.parcial {
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+    box-shadow: inset 0 0 0 2px var(--verde);
+}
+
+.marcado-textos {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.marcado-textos b {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.marcado-textos small {
+    font-size: 12px;
+    color: var(--apagado);
+}
+
+.marcado-textos small.aviso {
+    color: var(--ambar);
+    font-weight: 600;
+}
+
+.marcado-tirar {
+    width: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-left: 1px solid var(--linha);
+    background: transparent;
+    color: var(--apagado);
+}
+
+.botao-escolher-talhoes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    border: 1.5px dashed var(--borda-forte);
+    border-radius: 14px;
+    background: transparent;
+    color: var(--verde);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.nota-pre {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 0;
+    padding: 0 4px;
+    font-size: 12px;
+    color: var(--apagado);
+}
+
+.nota-pre .i {
+    margin-top: 1px;
+}
+
+/* A janela com a fazenda inteira */
+.grade-talhoes.compacta {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.compacta .talhao-marcar,
+.compacta .talhao.sel .talhao-marcar {
+    position: relative;
+    min-height: 56px;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 6px 2px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.compacta .talhao .num {
+    font-size: 16px;
+    line-height: 1.15;
+}
+
+.compacta .talhao .area,
+.compacta .talhao.sel .area {
+    padding-right: 0;
+    font-size: 11px;
+    line-height: 1.2;
+    color: var(--apagado);
+}
+
+.compacta .talhao.sel .talhao-marcar {
+    border: 1.5px solid var(--verde);
+    background: var(--verde);
+    color: var(--branco);
+}
+
+.compacta .talhao.sel .area {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.compacta .talhao.sel.parcial .talhao-marcar {
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+    box-shadow: inset 0 0 0 1px var(--verde);
+}
+
+.compacta .talhao.sel.parcial .area {
+    color: var(--verde-escuro);
+}
+
+.compacta .talhao.com-aviso .talhao-marcar::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #E0A030;
+}
+
+.compacta .talhao.apagado .talhao-marcar {
+    border-style: dashed;
+}
+
+/* O que é a bolinha laranja, logo abaixo do texto da janela (28/12) */
+.legenda-bolinha {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: -6px 0 0;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--texto-2);
+}
+
+.bolinha-laranja {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: #E0A030;   /* a mesma cor da bolinha da peça */
+}
+
+.rodape-janela {
+    position: sticky;
+    bottom: calc(-24px - env(safe-area-inset-bottom));
+    margin: 0 -16px calc(-24px - env(safe-area-inset-bottom));
+    padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--borda);
+    background: var(--branco);
+}
+
+.rodape-janela .botao {
+    width: 100%;
+}
+
+/* ---------- Apontar (parte 3) ---------- */
+
+/* A barra do quanto já foi apontado: lançado (verde) e em análise ou no celular (verde claro) */
+.barra-os {
+    display: flex;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--linha);
+    overflow: hidden;
+}
+
+.barra-os span {
+    height: 100%;
+}
+
+.barra-os .feito {
+    background: var(--verde);
+}
+
+.barra-os .analise {
+    background: #9CC3AC;
+}
+
+/* A janela "Qual OS você vai apontar?" */
+.lista-os {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cartao-os {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    background: var(--branco);
+    color: var(--texto);
+    font: inherit;
+    text-align: left;
+}
+
+.cartao-os > .i {
+    color: var(--apagado-2);
+}
+
+.cartao-os-textos {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.os-topo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.os-topo strong {
+    min-width: 0;
+    font-size: 16px;
+}
+
+.os-topo b {
+    flex-shrink: 0;
+    font-size: 14px;
+}
+
+.os-op {
+    margin-top: -4px;
+    font-size: 13px;
+    color: var(--apagado);
+}
+
+.os-numeros {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--apagado);
+}
+
+.os-numeros .aviso {
+    color: var(--ambar);
+    font-weight: 700;
+}
+
+/* A OS em cima da tela Apontar */
+.resumo-os {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+}
+
+.resumo-os .os-numeros {
+    font-size: 13px;
+}
+
+.nota-feitos .i {
+    color: var(--verde);
+}
+
+.linha-campo .linha-dica {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--apagado);
+}
+
+/* "A OS termina com este apontamento?" */
+.conta-encerrar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--fundo);
+}
+
+.conta-encerrar div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.conta-encerrar span {
+    color: var(--apagado);
+}
+
+.botoes-encerrar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.botao.perigo-borda {
+    border: 1.5px solid #E7A39B;
+    background: var(--branco);
+    color: var(--vermelho);
+}
+
+.nota-encerrar {
+    margin: -2px 0 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--apagado);
+}
+
+/* =============================================================
+   Parte 4: Minhas OS, detalhe da OS, correção e Avisos (sino)
+   ============================================================= */
+
+/* ---------- Botões que a parte 4 usa ---------- */
+.botao.vermelho {
+    background: var(--vermelho);
+    color: var(--branco);
+}
+
+.botao.pequeno {
+    min-height: 46px;
+    padding: 0 14px;
+    font-size: 15px;
+}
+
+.roda-do-botao {
+    flex-shrink: 0;
+}
+
+/* ---------- Aba Minhas OS ---------- */
+.topo-minhas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 16px 10px;
+}
+
+.topo-minhas h1 {
+    margin: 0 4px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* O título e o período na mesma linha */
+.linha-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.linha-titulo h1 {
+    flex-shrink: 0;
+}
+
+.botao-periodo {
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;   /* 29/12: altura de dedo (era 40) */
+    padding: 0 12px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: var(--branco);
+    color: var(--texto-2);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.botao-periodo span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.botao-periodo .i {
+    color: var(--apagado);
+}
+
+.botao-periodo.ativo {
+    border-color: #9CC3AC;
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+}
+
+.botao-periodo.ativo .i {
+    color: var(--verde);
+}
+
+.periodo-datas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.periodo-datas[hidden] {
+    display: none;
+}
+
+.busca-os {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 50px;
+    padding: 0 14px;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    background: var(--branco);
+    color: var(--apagado);
+}
+
+.busca-os:focus-within {
+    border-color: var(--verde);
+}
+
+.busca-os .caixa-entrada {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 16px;
+    outline: none;
+}
+
+.topo-minhas .filtros {
+    display: flex;
+    gap: 8px;
+    margin: 0 -16px;
+    padding: 0 16px 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.topo-minhas .filtros::-webkit-scrollbar {
+    display: none;
+}
+
+/* Rola para o lado: no computador, com a rodinha do mouse ou arrastando (js/util.js, rolarDeLado) */
+.rola-de-lado {
+    cursor: grab;
+    overscroll-behavior-x: contain;
+}
+
+.rola-de-lado.arrastando {
+    cursor: grabbing;
+    user-select: none;
+}
+
+.rola-de-lado > button {
+    cursor: pointer;
+}
+
+.rola-de-lado.arrastando > button {
+    cursor: grabbing;
+}
+
+/* A ponta esmaecida mostra que tem mais para aquele lado */
+.rola-de-lado.tem-depois {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+
+.rola-de-lado.tem-antes {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent);
+}
+
+.rola-de-lado.tem-antes.tem-depois {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+}
+
+/* Os filtros de Minhas OS (os da programação da semana continuam como eram) */
+.topo-minhas .filtro {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 44px;   /* 29/12: altura de dedo (era 40) */
+    padding: 0 14px;
+    border: 1.5px solid var(--borda-forte);
+    border-radius: 999px;
+    background: var(--branco);
+    color: var(--texto);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.topo-minhas .filtro small {
+    font-size: 12px;
+    font-weight: 700;   /* 29/12: sem a transparência (o número ficava com 3,2:1 de contraste) */
+}
+
+.topo-minhas .filtro.ativo small {
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--branco);
+}
+
+.topo-minhas .filtro.ativo {
+    border-color: var(--texto);
+    background: var(--texto);
+    color: var(--branco);
+}
+
+.topo-minhas .filtro.perigo:not(.ativo) {
+    border-color: #F5C7C2;
+    color: #8F1B12;
+}
+
+.nota-minhas {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0 20px 6px;
+    font-size: 12px;
+    color: var(--apagado);
+}
+
+.nota-minhas[hidden] {
+    display: none;
+}
+
+.corpo-minhas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 16px 16px;
+}
+
+.corpo-minhas .nota-minhas {
+    padding: 0 4px;
+}
+
+.secao-minhas {
+    margin: 6px 4px 0;
+}
+
+.vazio-minhas {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.vazio-minhas .vazio-detalhe {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.mostrar-mais {
+    min-height: 48px;
+    font-size: 15px;
+}
+
+/* O cartão de uma OS: a parte de cima abre o detalhe; embaixo, o aviso e os botões */
+.cartao-minha {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+}
+
+.cartao-minha-abrir {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.cartao-minha-abrir:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+.cartao-minha .os-topo {
+    align-items: flex-start;
+}
+
+.cartao-minha .os-topo strong {
+    overflow-wrap: anywhere;
+}
+
+.cartao-minha .os-topo .selo {
+    gap: 4px;
+    margin-top: 1px;
+}
+
+.cartao-minha .os-numeros {
+    font-size: 13px;
+}
+
+.cartao-minha.encerrada .barra-os .feito {
+    background: #7A9B87;
+}
+
+.aviso-minha {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ambar);
+    text-decoration: none;
+}
+
+.aviso-minha .i {
+    flex-shrink: 0;
+}
+
+/* O "toque para corrigir" é a ação mais importante do cartão: altura de dedo (29/12: tinha 18 px) */
+a.aviso-minha {
+    min-height: 44px;
+    margin: -8px 0;
+}
+
+.aviso-minha.perigo {
+    color: var(--vermelho);
+}
+
+.aviso-minha.cinza {
+    color: var(--apagado);
+}
+
+.botao-apontar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--ambar-claro);
+    color: var(--ambar);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.botao-apontar:disabled {
+    opacity: 0.7;
+}
+
+.motivo-controle {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--vermelho-claro);
+    color: #7A1A12;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.motivo-controle b {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.motivo-controle.cinza {
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+.acoes-minha {
+    display: flex;
+    gap: 8px;
+}
+
+.acoes-minha .botao {
+    flex: 1;
+}
+
+/* ---------- Detalhe da OS ---------- */
+.detalhe-os .resumo-os .os-topo {
+    align-items: flex-start;
+}
+
+.detalhe-os .resumo-os .os-topo .selo {
+    gap: 4px;
+}
+
+.lista-ap {
+    display: flex;
+    flex-direction: column;
+    padding: 2px 14px;
+}
+
+.linha-ap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 8px 0;
+    color: var(--texto);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.linha-ap + .linha-ap {
+    border-top: 1px solid var(--linha);
+}
+
+.ap-data {
+    width: 44px;
+    flex-shrink: 0;
+    font-weight: 700;
+}
+
+.ap-oque {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--texto-2);
+}
+
+.bloco-detalhe {
+    padding: 8px 16px;
+}
+
+.bloco-detalhe .par > b {
+    font-weight: 600;
+}
+
+.link-os {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.link-os > .i:first-child {
+    color: var(--verde);
+}
+
+.link-os > .i:last-child {
+    color: var(--apagado-2);
+}
+
+.link-os-textos {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.link-os-textos small {
+    font-size: 13px;
+    color: var(--apagado);
+}
+
+.aviso-caixa.cinza {
+    background: var(--linha);
+    color: var(--texto-2);
+}
+
+/* Os botões de baixo do detalhe (29/12): cabem em qualquer celular, até com letra grande.
+   Com o Apontar, o PDF e o WhatsApp ficam compactos (ícone em cima do nome, como a barra de um app)
+   e o Apontar fica com o resto da largura. */
+.rodape-detalhe {
+    gap: 8px;
+}
+
+.rodape-detalhe .botao {
+    flex: 1;
+    min-width: 0;
+    padding: 0 12px;
+}
+
+.rodape-detalhe .botao.verde,
+.rodape-detalhe .botao.vermelho {
+    flex: 1.4;
+}
+
+.rodape-detalhe .botao.compacto {
+    flex: 0 0 72px;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Celular estreito ou com letra grande: o Apontar fica sem o ícone e os botões com ícone ficam compactos */
+@media (max-width: 340px) {
+    .rodape-detalhe .botao.verde .i {
+        display: none;
+    }
+
+    .rodape-detalhe .botao.claro:has(.i) {
+        flex-direction: column;
+        gap: 2px;
+        padding: 6px 2px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+}
+
+/* ---------- Corrigindo uma rejeitada (Abrir OS e Apontar) ---------- */
+.origens {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.caixa-correcao {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 14px;
+    border: 1px solid #F5C7C2;
+    border-radius: 14px;
+    background: var(--vermelho-claro);
+    color: #7A1A12;
+}
+
+.caixa-correcao .origem-titulo {
+    color: var(--vermelho);
+}
+
+.caixa-correcao .origem-texto {
+    color: #7A1A12;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Avisos (sino) ---------- */
+.corpo-avisos {
+    gap: 10px;
+}
+
+.corpo-avisos > .rotulo {
+    margin: 6px 4px 0;
+}
+
+.aviso-item,
+.cartao-notificacoes {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    background: var(--branco);
+}
+
+.aviso-item.antigo {
+    border-color: var(--linha);
+    background: #FAFBF8;
+}
+
+.cartao-notificacoes {
+    align-items: center;
+    border-color: #B9D3C3;
+    background: var(--verde-claro);
+}
+
+.aviso-icone {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.aviso-icone .i {
+    width: 20px;
+    height: 20px;
+}
+
+.aviso-icone.verde {
+    background: var(--verde-claro);
+    color: var(--verde);
+}
+
+.cartao-notificacoes .aviso-icone.verde {
+    background: var(--branco);
+}
+
+.aviso-icone.cinza {
+    background: var(--linha);
+    color: var(--apagado);
+}
+
+.aviso-corpo {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.aviso-cabeca {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.aviso-cabeca strong {
+    min-width: 0;
+    font-size: 15px;
+}
+
+.aviso-quando {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--apagado);
+}
+
+.ponto-novo {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--vermelho);
+}
+
+.aviso-texto {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--texto-2);
+}
+
+.aviso-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;   /* 29/12: altura de dedo (era 40) */
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--verde);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cartao-notificacoes .botao {
+    flex-shrink: 0;
+}
+
+/* =============================================================
+   Transições (23/12): troca de tela, menu de baixo, janelas, filtros e recado.
+   Sem animação nenhuma quando o celular pede menos movimento (acessibilidade).
+   ============================================================= */
+
+/* O menu de baixo é uma peça à parte na troca de tela: fica parado entre as abas */
+.menu {
+    view-transition-name: menu;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* ---------- Troca de tela (a velha sai enquanto a nova entra) ---------- */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 0.2s;
+    }
+
+    /* Abas do menu: as telas andam para o lado, como passando o dedo */
+    html[data-transicao="esquerda"]::view-transition-old(root) {
+        animation: 0.26s cubic-bezier(0.3, 0, 0.2, 1) both tela-sai-esquerda;
+    }
+
+    html[data-transicao="esquerda"]::view-transition-new(root) {
+        animation: 0.26s cubic-bezier(0.3, 0, 0.2, 1) both tela-entra-direita;
+    }
+
+    html[data-transicao="direita"]::view-transition-old(root) {
+        animation: 0.26s cubic-bezier(0.3, 0, 0.2, 1) both tela-sai-direita;
+    }
+
+    html[data-transicao="direita"]::view-transition-new(root) {
+        animation: 0.26s cubic-bezier(0.3, 0, 0.2, 1) both tela-entra-esquerda;
+    }
+
+    /* Entrar numa tela (detalhe, Abrir OS, Apontar, Avisos): a nova chega pela direita, por cima */
+    html[data-transicao="frente"]::view-transition-old(root) {
+        animation: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both tela-recua;
+    }
+
+    html[data-transicao="frente"]::view-transition-new(root) {
+        animation: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both tela-chega;
+    }
+
+    /* Voltar: a de cima sai pela direita e a de baixo volta para o lugar */
+    html[data-transicao="voltar"]::view-transition-old(root) {
+        z-index: 1;
+        animation: 0.26s cubic-bezier(0.4, 0, 0.6, 1) both tela-sai-por-cima;
+    }
+
+    html[data-transicao="voltar"]::view-transition-new(root) {
+        animation: 0.26s cubic-bezier(0.4, 0, 0.6, 1) both tela-volta;
+    }
+
+    /* Entre as abas, aparece o menu de verdade (ao vivo): assim o bolso da aba escolhida desliza até a nova */
+    html[data-transicao="esquerda"]::view-transition-old(menu),
+    html[data-transicao="direita"]::view-transition-old(menu) {
+        animation: none;
+        opacity: 0;
+    }
+
+    html[data-transicao="esquerda"]::view-transition-new(menu),
+    html[data-transicao="direita"]::view-transition-new(menu) {
+        animation: none;
+        opacity: 1;
+    }
+
+    /* O bolso da aba escolhida desliza junto com a tela (e a cor do nome da aba acompanha) */
+    .menu.pronto .marcador-aba {
+        transition: transform 0.28s cubic-bezier(0.3, 0, 0.2, 1);
+    }
+
+    .menu.pronto .aba {
+        transition: color 0.2s ease;
+    }
+
+    /* O menu desce quando entra numa tela cheia e sobe quando volta */
+    ::view-transition-old(menu):only-child {
+        animation: 0.2s ease-in both menu-desce;
+    }
+
+    ::view-transition-new(menu):only-child {
+        animation: 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both menu-sobe;
+    }
+
+    /* Navegador sem a troca de tela animada: só a tela nova entra */
+    .anima-entra-esquerda {
+        animation: 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both pagina-vem-da-direita;
+    }
+
+    .anima-entra-direita {
+        animation: 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both pagina-vem-da-esquerda;
+    }
+
+    .anima-entra-frente {
+        animation: 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both pagina-vem-da-direita;
+    }
+
+    .anima-entra-voltar {
+        animation: 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both pagina-vem-da-esquerda;
+    }
+
+    .anima-entra-troca {
+        animation: 0.2s ease both aparece;
+    }
+
+    /* ---------- Janela que sobe de baixo (e desce ao fechar) ---------- */
+    .fundo-escuro {
+        animation: 0.22s ease-out both fundo-aparece;
+    }
+
+    .janela {
+        animation: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both janela-sobe;
+    }
+
+    .fundo-saindo {
+        animation: 0.2s ease-in both fundo-some;
+    }
+
+    .janela-saindo {
+        animation: 0.2s cubic-bezier(0.4, 0, 1, 1) both janela-desce;
+    }
+
+    /* ---------- Filtros e período de Minhas OS: a lista nova chega do lado do filtro ---------- */
+    .filtro {
+        transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .anima-lista-direita {
+        animation: 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both lista-vem-da-direita;
+    }
+
+    .anima-lista-esquerda {
+        animation: 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both lista-vem-da-esquerda;
+    }
+
+    .anima-lista-aparece {
+        animation: 0.2s ease both aparece;
+    }
+
+    .botao-periodo {
+        transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    /* ---------- Recado: sobe um pouquinho ao aparecer ---------- */
+    .recado:not([hidden]) {
+        animation: 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both recado-entra;
+    }
+}
+
+/* No celular (toque): o botão "afunda" um pouco ao tocar */
+@media (prefers-reduced-motion: no-preference) and (hover: none) {
+    .botao,
+    .botao-apontar,
+    .atalho,
+    .botao-topo,
+    .botao-pequeno,
+    .botao-periodo,
+    .filtro {
+        transition: transform 0.12s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .botao:active:not(:disabled),
+    .botao-apontar:active:not(:disabled),
+    .atalho:active,
+    .botao-topo:active:not(:disabled),
+    .botao-pequeno:active,
+    .botao-periodo:active,
+    .filtro:active {
+        transform: scale(0.97);
+    }
+}
+
+@keyframes tela-sai-esquerda { to { transform: translateX(-100%); } }
+@keyframes tela-entra-direita { from { transform: translateX(100%); } }
+@keyframes tela-sai-direita { to { transform: translateX(100%); } }
+@keyframes tela-entra-esquerda { from { transform: translateX(-100%); } }
+@keyframes tela-recua { to { transform: translateX(-24%); opacity: 0.7; } }
+@keyframes tela-chega { from { transform: translateX(100%); } }
+@keyframes tela-sai-por-cima { to { transform: translateX(100%); } }
+@keyframes tela-volta { from { transform: translateX(-24%); opacity: 0.7; } }
+@keyframes menu-desce { to { transform: translateY(100%); } }
+@keyframes menu-sobe { from { transform: translateY(100%); } }
+@keyframes pagina-vem-da-direita { from { transform: translateX(40px); opacity: 0; } }
+@keyframes pagina-vem-da-esquerda { from { transform: translateX(-40px); opacity: 0; } }
+@keyframes aparece { from { opacity: 0; } }
+@keyframes fundo-aparece { from { background-color: rgba(23, 32, 26, 0); } }
+@keyframes fundo-some { to { background-color: rgba(23, 32, 26, 0); } }
+@keyframes janela-sobe { from { transform: translateY(100%); } }
+@keyframes janela-desce { to { transform: translateY(100%); } }
+@keyframes lista-vem-da-direita { from { transform: translateX(28px); opacity: 0; } }
+@keyframes lista-vem-da-esquerda { from { transform: translateX(-28px); opacity: 0; } }
+@keyframes recado-entra {
+    from { opacity: 0; transform: translate(-50%, 10px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* =============================================================
+   Deslizar entre as abas do menu (23/12, como no Instagram)
+   ============================================================= */
+/* Nas abas, o navegador cuida só da rolagem para baixo e para cima: o lado é do app */
+.app.com-menu .tela {
+    touch-action: pan-y pinch-zoom;
+}
+
+/* O que anda para o lado (a lista chegando, a tela com o dedo) não faz a página rolar para o lado.
+   "clip" não atrapalha o topo e o rodapé presos das telas cheias (o "hidden" atrapalharia). */
+@supports (overflow-x: clip) {
+    .tela {
+        overflow-x: clip;
+    }
+}
+
+.tela.deslizando {
+    position: relative;
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+.tela.deslizando > .pagina {
+    will-change: transform;
+}
+
+/* A aba do lado, que chega junto com o dedo */
+.previa-aba {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--fundo);
+    pointer-events: none;
+    will-change: transform;
+}
+
+.previa-aba > .pagina {
+    flex: 1;
+}
+
+/* =============================================================
+   Melhorias de 23/12 (itens 1 a 9 do Kaique): puxar para atualizar, blocos de carregando,
+   selo do comprovante e a dica do dedo
+   ============================================================= */
+
+/* ---------- Puxar para atualizar (js/puxar.js) ---------- */
+/* A tela desce com o dedo e a rodinha aparece no meio do espaço que abre em cima dela.
+   A rodinha fica escondida em cima; o js/puxar.js põe ela no lugar (a medida de 42px é a mesma de lá). */
+.puxar {
+    position: fixed;
+    top: env(safe-area-inset-top);
+    left: 50%;
+    z-index: 15;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--branco);
+    color: var(--apagado);
+    box-shadow: 0 3px 10px rgba(23, 32, 26, 0.14);
+    transform: translate3d(-50%, -48px, 0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.puxar .i {
+    transform: rotate(var(--giro, 0deg));
+}
+
+/* Passou do ponto: soltando, atualiza */
+.puxar.pronta {
+    color: var(--verde);
+}
+
+/* Atualizando: a tela espera 60px para baixo e a rodinha gira no meio desse espaço até terminar */
+.puxar.atualizando {
+    color: var(--verde);
+    transform: translate3d(-50%, 9px, 0);
+    opacity: 1;
+}
+
+.puxar.atualizando .i {
+    animation: girar 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .puxar.atualizando {
+        transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Terminou: sobe junto com a tela e some */
+    .puxar.recolhendo {
+        transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+    }
+}
+
+/* ---------- Blocos cinza enquanto busca (js/esqueleto.js) ---------- */
+.esq {
+    display: block;
+    border-radius: 8px;
+    background: #E8EAE4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .esq {
+        background: linear-gradient(90deg, #E8EAE4 0%, #E8EAE4 35%, #F3F4F0 50%, #E8EAE4 65%, #E8EAE4 100%);
+        background-size: 300% 100%;
+        animation: esq-brilho 1.4s ease-in-out infinite;
+    }
+}
+
+@keyframes esq-brilho {
+    from { background-position: 100% 0; }
+    to { background-position: 0 0; }
+}
+
+.esqueleto {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Linha da programação (Início) */
+.esq-ordem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.esq-quadrado {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+}
+
+.esq-linhas {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.esq-linha {
+    height: 12px;
+}
+
+.esq-linha.larga {
+    width: 72%;
+    height: 14px;
+}
+
+.esq-linha.curta {
+    width: 44%;
+}
+
+.esq-pilula {
+    flex-shrink: 0;
+    width: 58px;
+    height: 22px;
+    border-radius: 999px;
+}
+
+/* Cartão (Minhas OS, Apontar, programação) */
+.esq-cartao {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+}
+
+.esq-cartao .titulo {
+    width: 68%;
+    height: 16px;
+}
+
+.esq-cartao .media {
+    width: 46%;
+}
+
+.esq-barra {
+    height: 8px;
+    margin-top: 4px;
+    border-radius: 999px;
+}
+
+.esq-rodape {
+    display: flex;
+    justify-content: space-between;
+}
+
+.esq-rodape .curta {
+    width: 30%;
+}
+
+/* O número do resumo da Início chegando */
+.esq-numero {
+    display: inline-block;
+    width: 34px;
+    height: 26px;
+    vertical-align: middle;
+    border-radius: 8px;
+}
+
+/* ---------- Selo grande do comprovante (js/telas/comprovante.js) ---------- */
+.selo-envio {
+    align-self: center;
+    width: 68px;
+    height: 68px;
+    margin: 2px 0 -2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--verde);
+    color: var(--branco);
+}
+
+.selo-envio .i.g {
+    width: 36px;
+    height: 36px;
+    stroke-width: 2.6;
+}
+
+.selo-envio.guardado {
+    background: var(--ambar-claro);
+    color: var(--ambar);
+}
+
+.selo-envio.guardado .i.g {
+    width: 32px;
+    height: 32px;
+    stroke-width: 2.2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .selo-envio {
+        animation: selo-aparece 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.35) both;
+    }
+
+    /* O certo se desenha depois que o círculo aparece */
+    .selo-envio .traco-certo {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: certo-desenha 0.36s 0.24s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+}
+
+@keyframes selo-aparece {
+    from { transform: scale(0.4); opacity: 0; }
+}
+
+@keyframes certo-desenha {
+    to { stroke-dashoffset: 0; }
+}
+
+/* ---------- A dica do dedo (js/dica.js) ---------- */
+.dica-deslizar {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--menu-altura) + 28px + env(safe-area-inset-bottom));
+    z-index: 9;
+    width: calc(100% - 32px);
+    max-width: 448px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 10px 10px 12px;
+    border-radius: 16px;
+    background: var(--texto);
+    color: var(--branco);
+    box-shadow: 0 10px 28px rgba(23, 32, 26, 0.28);
+    transform: translateX(-50%);
+    pointer-events: none;   /* o toque passa através: só o Entendi pega */
+    transition: opacity 0.2s ease;
+}
+
+.dica-deslizar p {
+    flex: 1;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.dica-gesto {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.dica-gesto .dedo {
+    fill: currentColor;
+    stroke: none;
+}
+
+.dica-ok {
+    flex-shrink: 0;
+    height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--branco);
+    color: var(--texto);
+    font-size: 14px;
+    font-weight: 700;
+    pointer-events: auto;
+}
+
+/* Com recado na tela (que aparece no mesmo lugar), a dica sai da frente um pouco */
+body:has(#recado:not([hidden])) .dica-deslizar {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dica-deslizar {
+        animation: dica-sobe 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .dica-gesto .dedo {
+        animation: dedo-vai-e-volta 1.6s ease-in-out infinite;
+    }
+}
+
+@keyframes dica-sobe {
+    from { transform: translate(-50%, 12px); opacity: 0; }
+}
+
+@keyframes dedo-vai-e-volta {
+    0%, 100% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+}
+
+/* ---------- Relatórios (parte 6, 29/12) ---------- */
+/* O número de relatórios novos em cima do ícone da aba */
+.icone-aba {
+    position: relative;
+    display: inline-flex;
+}
+
+.numero-aba {
+    position: absolute;
+    top: -5px;
+    right: -9px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border: 2px solid var(--branco);
+    border-radius: 999px;
+    background: var(--vermelho);
+    color: var(--branco);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 14px;
+    text-align: center;
+}
+
+.numero-aba[hidden] {
+    display: none;
+}
+
+.subtitulo-relatorios {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--apagado);
+}
+
+.corpo-relatorios {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 16px 16px;
+}
+
+.mes-relatorios {
+    margin: 8px 4px 0;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--apagado);
+}
+
+.cartao.relatorio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.cartao.relatorio.novo {
+    border-color: var(--verde);
+    box-shadow: inset 3px 0 0 var(--verde);
+}
+
+.relatorio-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--verde-claro);
+    color: var(--verde);
+}
+
+.cartao.relatorio .textos {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.relatorio-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+}
+
+.cartao.relatorio .linha {
+    font-size: 13px;
+    color: var(--apagado);
+}
+
+.relatorio-acao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: var(--verde);
+}
+
+.cartao.relatorio:active {
+    transform: scale(0.99);
+}
+
+.vazio-relatorios {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 28px 20px;
+    text-align: center;
+}
+
+.vazio-relatorios p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--apagado);
+}
+
+/* A aba PDFs (29/12): o texto embaixo do título e o ícone do PDF da OS */
+.topo-minhas .subtitulo-relatorios {
+    margin: -6px 4px 0;
+}
+
+.relatorio-icone.da-os {
+    background: var(--azul-claro);
+    color: var(--azul);
+}
+
+.relatorio-titulo .selo {
+    flex-shrink: 0;
+}
+
+.filtros[hidden] {
+    display: none;
+}
+
+/* Celular estreito: o título ("Relatório de 28/12", "OS 11726") não quebra no meio; o selo desce se não couber */
+.relatorio-titulo {
+    flex-wrap: wrap;
+    row-gap: 4px;
+}
+
+.relatorio-titulo strong {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* A aba PDFs (29/12, 2ª): a ordem na linha do primeiro mês (mais recentes ou mais antigos primeiro) */
+.linha-mes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.linha-mes .mes-relatorios {
+    min-width: 0;
+    margin: 0 4px;
+}
+
+.botao-ordem {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;   /* 29/12: altura de dedo (era 36) */
+    padding: 0 12px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: var(--branco);
+    color: var(--texto-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao-ordem .i {
+    color: var(--apagado);
+}
+
+.botao-ordem.ativo {
+    border-color: #9CC3AC;
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+}
+
+.botao-ordem.ativo .i {
+    color: var(--verde);
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: none) {
+    .botao-ordem {
+        transition: transform 0.12s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .botao-ordem:active {
+        transform: scale(0.97);
+    }
+}
+
+/* A sequência da aérea (29/12): "3,1" cabe na bolinha; com mais de 3 letras ("12,5") a letra diminui */
+.ordem .seq.longa,
+.cartao-ordem .seq.longa {
+    font-size: 11px;
+    letter-spacing: -0.03em;
+}
+
+/* Apontar da 1059 (29/12): a nota "digite a dose usada" em cima dos insumos */
+.nota-dose .i {
+    color: var(--azul);
+}
+
+/* =============================================================
+   Modo administrador e instalar o app (29/12, mockup aprovado pelo Kaique)
+   ============================================================= */
+
+/* A conta: o selo "Administrador" e as opções (Ver como líder, Voltar ao meu perfil, Instalar o app) */
+.selo-admin {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #FDECEA;
+    color: #B42318;
+    font-size: 12px;
+    font-weight: 700;
+    vertical-align: 2px;
+}
+
+.conta-quem .selo-admin {
+    color: #B42318;
+    font-size: 12px;
+}
+
+.conta-opcoes {
+    border-top: 1px solid var(--linha);
+    border-bottom: 1px solid var(--linha);
+}
+
+.conta-opcao {
+    gap: 12px;
+    padding: 12px 2px;
+}
+
+.conta-opcao-icone {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--verde-claro);
+    color: var(--verde);
+}
+
+.conta-opcao.admin .conta-opcao-icone {
+    background: #FDECEA;
+    color: #B42318;
+}
+
+.conta-opcao .opcao-textos {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.conta-opcao .opcao-textos strong {
+    font-size: 16px;
+}
+
+.conta-opcao .opcao-textos small {
+    font-size: 13px;
+    color: var(--apagado);
+}
+
+.conta-opcao > .i:last-child {
+    flex: none;
+    color: var(--apagado-2);
+}
+
+/* Vendo como um líder: a faixa vermelha fica no topo de todas as telas (a altura dela é a --faixa-admin).
+   Em cima, "Vendo como NOME" inteiro (nome comprido quebra a linha); embaixo, o crachá e os botões. */
+.faixa-admin {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 12;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: max(8px, env(safe-area-inset-top)) 12px 8px 14px;
+    background: #B42318;
+    color: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.faixa-admin .faixa-nome {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.faixa-admin .faixa-nome .i {
+    flex: none;
+}
+
+.faixa-admin .faixa-nome strong {
+    min-width: 0;
+    font-size: 15px;
+    line-height: 1.25;
+}
+
+.faixa-admin .faixa-baixo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.faixa-admin .faixa-baixo small {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.25;
+    opacity: 0.92;
+}
+
+.faixa-admin button {
+    flex: none;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.faixa-admin .trocar {
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    background: transparent;
+    color: #FFFFFF;
+}
+
+.faixa-admin .voltar {
+    border: 0;
+    background: #FFFFFF;
+    color: #B42318;
+}
+
+/* A tela começa embaixo da faixa; o topo que fica preso (telas cheias) e a rodinha do puxar também */
+body.vendo-como .app {
+    padding-top: var(--faixa-admin, 0px);
+}
+
+body.vendo-como .topo-tela,
+body.vendo-como .passo-topo {
+    top: var(--faixa-admin, 0px);
+}
+
+body.vendo-como .puxar {
+    top: calc(env(safe-area-inset-top) + var(--faixa-admin, 0px));
+}
+
+/* Instalar o app: o passo a passo (iPhone, ou navegador que não pergunta sozinho) */
+.passos-instalar {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.passos-instalar li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.passos-instalar .num {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--verde-claro);
+    color: var(--verde);
+    font-size: 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: none) {
+    .faixa-admin button {
+        transition: transform 0.12s ease;
+    }
+
+    .faixa-admin button:active {
+        transform: scale(0.97);
+    }
+}
+
+/* O cartão "Instale o app" no topo da Início (29/12): no celular, aberto pelo navegador, até instalar */
+.cartao-instalar {
+    align-items: flex-start;
+}
+
+.cartao-instalar .aviso-corpo {
+    gap: 6px;
+}
+
+.cartao-instalar strong {
+    font-size: 16px;
+}
+
+.botoes-instalar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.botoes-instalar .botao.pequeno {
+    width: auto;
+    min-height: 40px;
+    padding: 0 16px;
+}
+
+.botoes-instalar .botao-texto {
+    min-height: 40px;
+    padding: 0 8px;
+}
