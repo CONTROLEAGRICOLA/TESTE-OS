@@ -24,6 +24,9 @@ import { esqueleto } from '../esqueleto.js';
 import { salvarPDF } from './acoes-os.js';
 import { todoOPeriodo, limitesDoPeriodo, criarBotaoDoPeriodo, desenharBotaoDoPeriodo, escolherPeriodo } from './periodo.js';
 
+// 30/12: os PDFs podem ser muitos (todas as OS lançadas e os relatórios): mostra de 20 em 20, como em Minhas OS.
+// Desenhar tudo de uma vez deixava a troca de aba lenta (mais de 3.000 peças na tela).
+const DE_CADA_VEZ = 20;
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const FILTROS = [
     { id: 'todos', nome: 'Todos' },
@@ -168,6 +171,7 @@ export function mostrarRelatorios(tela) {
     let ordem = ordemLembrada;
     let periodo = periodoLembrado;
     let semNet = false;
+    let quantas = DE_CADA_VEZ;
 
     const busca = criar('input', 'caixa-entrada');
     busca.type = 'search';
@@ -190,6 +194,7 @@ export function mostrarRelatorios(tela) {
     botaoOrdem.addEventListener('click', () => {
         ordem = ordem === 'antigos' ? 'recentes' : 'antigos';
         ordemLembrada = ordem;
+        quantas = DE_CADA_VEZ;
         desenhar();
         animar(corpo, 'anima-lista-aparece');
     });
@@ -199,7 +204,7 @@ export function mostrarRelatorios(tela) {
             criar('p', 'subtitulo-relatorios', 'Os PDFs das suas OS e os relatórios do controle. Toque para baixar.'),
             por(criar('label', 'busca-os'), icone('busca'), busca), filtros),
         nota, corpo));
-    busca.addEventListener('input', desenhar);
+    busca.addEventListener('input', () => { quantas = DE_CADA_VEZ; desenhar(); });
     desenharBotaoDoPeriodo(botaoPeriodo, periodo);
     // Em celular estreito os filtros não cabem: rolam para o lado, como em Minhas OS
     const rolagem = rolarDeLado(filtros);
@@ -247,7 +252,7 @@ export function mostrarRelatorios(tela) {
             botao.type = 'button';
             botao.setAttribute('aria-pressed', String(ativo));
             por(botao, f.nome, ' ', criar('small', '', String(contagem[f.id])));
-            botao.addEventListener('click', () => { filtro = f.id; filtroLembrado = f.id; desenhar(); });
+            botao.addEventListener('click', () => { filtro = f.id; filtroLembrado = f.id; quantas = DE_CADA_VEZ; desenhar(); });
             return botao;
         }));
         rolagem.atualizar();
@@ -281,7 +286,7 @@ export function mostrarRelatorios(tela) {
         desenharOrdem();
         const partes = [];
         let mesAtual = '';
-        for (const item of mostrar) {
+        for (const item of mostrar.slice(0, quantas)) {
             const data = item.quando ? new Date(item.quando) : null;
             const mes = data ? `${MESES[data.getMonth()]} de ${data.getFullYear()}` : 'sem data';
             if (mes !== mesAtual) {
@@ -291,6 +296,13 @@ export function mostrarRelatorios(tela) {
                 mesAtual = mes;
             }
             partes.push(cartao(item));
+        }
+        if (mostrar.length > quantas) {
+            const mais = criar('button', 'botao claro mostrar-mais');
+            mais.type = 'button';
+            mais.textContent = `Mostrar mais (${mostrar.length - quantas})`;
+            mais.addEventListener('click', () => { quantas += DE_CADA_VEZ; desenhar(); });
+            partes.push(mais);
         }
         corpo.replaceChildren(...partes);
         if (focoNaOrdem && botaoOrdem.isConnected) botaoOrdem.focus({ preventScroll: true });
@@ -320,6 +332,7 @@ export function mostrarRelatorios(tela) {
 
     function mudarPeriodo(novo) {
         periodo = novo;
+        quantas = DE_CADA_VEZ;
         periodoLembrado = novo;
         desenharBotaoDoPeriodo(botaoPeriodo, periodo);
         desenhar();

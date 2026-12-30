@@ -6,7 +6,7 @@
 
 // A versão do app (aparece na janela da conta, para saber qual está aberta).
 // 29/12: "Versão dia/mês (entrega do dia)", sem o "parte" da construção (o líder também vê)
-export const VERSAO_DO_APP = 'Versão 29/12 (6)';
+export const VERSAO_DO_APP = 'Versão 30/12 (2)';
 
 // Cria um elemento com classe e texto (o mesmo jeito do portal)
 export function criar(tag, classe, texto) {
@@ -213,8 +213,10 @@ export function rolarDeLado(fileira) {
 // ---------- Números e datas ----------
 
 // 7.69 → "7,69"
+// 29/12 (fluidez): um formatador só, criado uma vez (criar um a cada número pesava nas listas compridas)
+const DUAS_CASAS = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export function ha(numero) {
-    return (Number(numero) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return DUAS_CASAS.format(Number(numero) || 0);
 }
 
 // "05/11/2026 07:10" → momento em milissegundos (0 se não der para ler)

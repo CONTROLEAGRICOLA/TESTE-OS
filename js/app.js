@@ -18,7 +18,7 @@ import { situacaoDaConexao, URL_SERVIDOR, registrarAuditoria } from './servidor.
 import * as fundo from './fundo.js';
 import * as notificacoes from './notificacoes.js';
 import { ligarDeslizar } from './deslizar.js';
-import { ligarPuxar, esquecerPuxar } from './puxar.js';
+import { ligarPuxar, esquecerPuxar, adotarPuxar } from './puxar.js';
 import { talvezMostrarDica, esconderDica, dicaVista } from './dica.js';
 import { abrirPerguntaDaProgramacao } from './telas/abrir-janela.js';
 import { abrirJanela } from './janela.js';
@@ -38,6 +38,7 @@ import { mostrarAvisos } from './telas/sino.js';
 import { mostrarRelatorios, atualizarRelatorios, numeroGuardado } from './telas/relatorios.js';
 import { desenharFaixa } from './telas/ver-como.js';
 import './instalar.js';   // guarda o aviso "pode instalar" do navegador (ele chega logo depois de abrir)
+import './toque.js';      // o botão responde no instante em que o dedo encosta (29/12)
 
 // As abas do menu de baixo (22/12: "Calda pronta" entrou no lugar de "Perfil")
 const ABAS = [
@@ -86,6 +87,7 @@ document.addEventListener('contextmenu', evento => {
     evento.preventDefault();
 });
 // O iPhone só mostra o "afundar" do toque (o :active do CSS) se a página escuta o toque
+// (29/12: o js/toque.js também marca o botão na hora, com a classe "apertado")
 document.addEventListener('touchstart', () => {}, { passive: true });
 
 let logado = deveEntrarSozinho();
@@ -112,11 +114,16 @@ function montarMenu() {
     requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('pronto')));
 }
 
-function marcarAba(id) {
+// O nome da aba fica verde (aria-current). Ao soltar o dedo no deslizar já fica (30/12), o bolso vem junto com a tela.
+function marcarNome(id) {
     for (const link of menu.querySelectorAll('.aba')) {
         if (link.dataset.aba === id) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
     }
+}
+
+function marcarAba(id) {
+    marcarNome(id);
     // O bolso vai para a aba (se o dedo trouxe ele até aqui, já está no lugar: não anda de novo)
     menu.style.setProperty('--aba', String(Math.max(0, ABAS.findIndex(a => a.id === id))));
     menu.style.setProperty('--arrasto', '0');
@@ -168,14 +175,27 @@ function trocarDeTela(direcao) {
     animar(tela.firstElementChild, `anima-entra-${direcao}`);
 }
 
+// A aba que chegou pelo dedo (30/12): já desenhada na prévia, vira a tela sem desenhar de novo
+let previaParaAdotar = null;   // { id, caixa, parar }
+
 // Desenha a tela certa: o login (se ninguém entrou) ou a aba do endereço
 function desenhar() {
+    const previa = previaParaAdotar;
+    previaParaAdotar = null;
     if (pararTela) { pararTela(); pararTela = null; }
     esquecerPuxar();                                     // a tela nova diz se atualiza puxando
     deslizar.cancelar();                                 // um gesto pela metade não fica
     tela.classList.remove('deslizando');
     document.getElementById('recado').hidden = true;   // recado da tela anterior não fica na nova
     desenharFaixa(logado);                               // modo administrador: a faixa vermelha (ou nenhuma)
+
+    // A prévia só vira a tela se é mesmo a aba do endereço (e ainda está na tela). Se não, desliga ela.
+    const id = location.hash.replace('#', '') || 'inicio';
+    const adotar = logado && previa && previa.id === id && previa.caixa.parentNode === tela ? previa : null;
+    if (previa && !adotar) {
+        if (previa.parar) { try { previa.parar(); } catch (erro) { console.error(erro); } }
+        previa.caixa.remove();
+    }
 
     if (!logado) {
         menu.hidden = true;
@@ -189,7 +209,6 @@ function desenhar() {
         return;
     }
 
-    const id = location.hash.replace('#', '') || 'inicio';
     idNaTela = id;
     if (!TELAS_DA_ABERTURA.includes(id)) descartarRascunho();   // saiu do Abrir OS: a abertura pela metade não fica
     if (id !== 'apontar') apontamento.descartar();              // saiu do Apontar: o apontamento pela metade também não
@@ -208,7 +227,13 @@ function desenhar() {
         const aba = ABAS.find(a => a.id === idDaAba) || ABAS[0];
         marcarAba(aba.id);
         lembrarAba();   // depois de enviar uma OS, o app volta para cá
-        pararTela = aba.mostrar(tela, { aoSair, parametro: resto.join('/') }) || null;
+        if (adotar) {
+            deslizar.adotar(adotar.caixa);   // a página velha sai; a prévia (já no lugar) fica como a tela
+            adotarPuxar(adotar.caixa);       // o puxar para atualizar da aba nova passa a valer
+            pararTela = adotar.parar || null;
+        } else {
+            pararTela = aba.mostrar(tela, { aoSair, parametro: resto.join('/') }) || null;
+        }
         const comprovante = pegarComprovante();   // acabou de enviar: o comprovante, com o botão do WhatsApp
         if (comprovante) mostrarComprovante(comprovante);
         if (atalhoPendente && aba.id === 'inicio') abrirAtalho();
@@ -443,8 +468,11 @@ const deslizar = ligarDeslizar({
         marcador.style.transition = transicao;
         menu.style.setProperty('--arrasto', String(progresso));
     },
-    irPara: aba => {
+    // Soltou e vai trocar: o nome da aba nova fica verde na hora (o bolso já está indo junto com a tela)
+    aoDecidir: aba => marcarNome(aba.id),
+    irPara: (aba, previa) => {
         proximaSemAnimacao = true;
+        previaParaAdotar = previa ? { id: aba.id, caixa: previa.caixa, parar: previa.parar } : null;
         vibrar('leve');
         dicaVista();   // já sabe trocar de aba com o dedo: a dica não precisa mais aparecer
         location.hash = '#' + aba.id;

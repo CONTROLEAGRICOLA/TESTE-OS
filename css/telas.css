@@ -3254,7 +3254,8 @@ a.aviso-minha {
     }
 }
 
-/* No celular (toque): o botão "afunda" um pouco ao tocar */
+/* No celular (toque): o botão "afunda" um pouco ao tocar.
+   29/12 (fluidez): afunda na hora em que o dedo encosta (classe "apertado", do js/toque.js) e volta suave ao soltar */
 @media (prefers-reduced-motion: no-preference) and (hover: none) {
     .botao,
     .botao-apontar,
@@ -3263,7 +3264,7 @@ a.aviso-minha {
     .botao-pequeno,
     .botao-periodo,
     .filtro {
-        transition: transform 0.12s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+        transition: transform 0.16s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
     .botao:active:not(:disabled),
@@ -3272,8 +3273,26 @@ a.aviso-minha {
     .botao-topo:active:not(:disabled),
     .botao-pequeno:active,
     .botao-periodo:active,
-    .filtro:active {
+    .filtro:active,
+    .botao.apertado,
+    .botao-apontar.apertado,
+    .atalho.apertado,
+    .botao-topo.apertado,
+    .botao-pequeno.apertado,
+    .botao-periodo.apertado,
+    .filtro.apertado {
         transform: scale(0.97);
+        transition-duration: 0.05s;
+    }
+
+    /* As abas do menu: o ícone afunda um pouco */
+    .aba .icone-aba {
+        transition: transform 0.16s ease;
+    }
+
+    .aba.apertado .icone-aba {
+        transform: scale(0.88);
+        transition-duration: 0.05s;
     }
 }
 
@@ -3404,22 +3423,45 @@ a.aviso-minha {
 
 /* ---------- Blocos cinza enquanto busca (js/esqueleto.js) ---------- */
 .esq {
+    position: relative;
     display: block;
+    overflow: hidden;
     border-radius: 8px;
     background: #E8EAE4;
 }
 
+/* O brilho que passa (29/12, fluidez): anda com transform, que o celular faz sem pesar na tela
+   (antes mexia no fundo, e o celular redesenhava os blocos o tempo todo) */
 @media (prefers-reduced-motion: no-preference) {
-    .esq {
-        background: linear-gradient(90deg, #E8EAE4 0%, #E8EAE4 35%, #F3F4F0 50%, #E8EAE4 65%, #E8EAE4 100%);
-        background-size: 300% 100%;
+    .esq::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(243, 244, 240, 0) 0%, #F3F4F0 50%, rgba(243, 244, 240, 0) 100%);
+        transform: translateX(-100%);
         animation: esq-brilho 1.4s ease-in-out infinite;
     }
 }
 
 @keyframes esq-brilho {
-    from { background-position: 100% 0; }
-    to { background-position: 0 0; }
+    to { transform: translateX(100%); }
+}
+
+/* ---------- Listas compridas (29/12, fluidez) ----------
+   O cartão que está longe da tela só é desenhado quando chega perto: a tela abre mais rápido
+   e a rolagem fica leve (Minhas OS, PDFs, Avisos e a lista do Abrir OS). */
+.cartao-minha,
+.cartao.relatorio,
+.cartao-ordem,
+.aviso-item {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 150px;
+}
+
+/* 30/12: na aba que chega pelo dedo, os cartões já vêm desenhados (senão um cartão pode aparecer vazio
+   por um instante ao entrar pela beirada da tela). São no máximo 20 por aba. */
+.previa-aba :is(.cartao-minha, .cartao.relatorio) {
+    content-visibility: visible;
 }
 
 .esqueleto {

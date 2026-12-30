@@ -18,9 +18,19 @@ const RODA = 42;       // o tamanho da rodinha (a mesma medida do CSS)
 const VOLTA = 'transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1)';   // a tela indo para o lugar
 let atual = null;      // o que a tela aberta faz ao puxar (null: esta tela não atualiza puxando)
 
+// A prévia da aba do lado também diz o que fazer, mas só vale se ela virar a tela (30/12: a prévia é adotada no fim do deslizar)
+const daPrevia = new WeakMap();
+
 // A tela que está aberta diz o que fazer ao puxar (a função pode devolver uma promessa: a rodinha gira até ela acabar)
 export function quandoPuxar(caixa, funcao) {
-    if (caixa && caixa.id === 'tela') atual = funcao;
+    if (!caixa) return;
+    if (caixa.id === 'tela') atual = funcao;
+    else daPrevia.set(caixa, funcao);
+}
+
+// A prévia virou a tela: o puxar dela passa a valer
+export function adotarPuxar(caixa) {
+    atual = (caixa && daPrevia.get(caixa)) || null;
 }
 
 // Trocou de tela: a nova diz de novo (se não disser, puxar não faz nada nela)
@@ -62,7 +72,9 @@ export function ligarPuxar({ tela, podeComecar }) {
             if (pagina) pagina.style.transition = 'none';   // a tela vai junto com o dedo, sem atraso
             roda.className = 'puxar puxando';
         }
-        if (evento.cancelable) evento.preventDefault();   // a página não rola nem estica junto
+        // A página já está no topo e não estica (overscroll-behavior: none no CSS): não precisa impedir nada.
+        // Se o dedo voltou para cima e a página começou a rolar, desiste do puxar (sem atualizar).
+        if (window.scrollY > 0) { soltar(true); return; }
         const descida = Math.min(MAXIMO, Math.max(0, (toque.clientY - gesto.y) * 0.55));
         mostrar(descida);
         if (!gesto.passou && descida >= PONTO) {
@@ -73,7 +85,7 @@ export function ligarPuxar({ tela, podeComecar }) {
             gesto.passou = false;   // voltou o dedo antes de soltar: não vale
             roda.classList.remove('pronta');
         }
-    }, { passive: false });
+    }, { passive: true });   // 29/12 (fluidez): passivo, a rolagem não espera o app
 
     tela.addEventListener('touchend', () => soltar(false));
     tela.addEventListener('touchcancel', () => soltar(true));

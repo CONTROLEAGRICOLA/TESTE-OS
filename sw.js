@@ -10,7 +10,7 @@
 // E as notificações (parte 4): o aviso que o servidor manda pelo Firebase chega aqui, e este
 // arquivo mostra a notificação (veja "Notificações", no fim).
 
-const CACHE = 'os-clealco-novo-v19';   // troque o número quando quiser jogar fora as cópias antigas
+const CACHE = 'os-clealco-novo-v22';   // troque o número quando quiser jogar fora as cópias antigas
 
 const ARQUIVOS = [
     './',
@@ -60,6 +60,7 @@ const ARQUIVOS = [
     './js/telas/periodo.js',
     './js/telas/ver-como.js',
     './js/instalar.js',
+    './js/toque.js',
     './fonts/inter-400.woff2',
     './fonts/inter-500.woff2',
     './fonts/inter-600.woff2',
@@ -80,11 +81,15 @@ self.addEventListener('install', evento => {
     );
 });
 
-// Ligou: apaga as cópias de versões antigas
+// Ligou: apaga as cópias de versões antigas DESTE app.
+// 30/12: só as que começam com "os-clealco-novo-". No mesmo endereço pode ter outros apps com cópias
+// guardadas (no GitHub, todos os repositórios da conta ficam em <conta>.github.io; no Live Server,
+// todos os projetos ficam em 127.0.0.1:5500), e essas não são deste app para apagar.
+const PREFIXO_DO_CACHE = 'os-clealco-novo-';
 self.addEventListener('activate', evento => {
     evento.waitUntil(
         caches.keys()
-            .then(nomes => Promise.all(nomes.filter(nome => nome !== CACHE).map(nome => caches.delete(nome))))
+            .then(nomes => Promise.all(nomes.filter(nome => nome.startsWith(PREFIXO_DO_CACHE) && nome !== CACHE).map(nome => caches.delete(nome))))
             .then(() => self.clients.claim())
     );
 });
